@@ -1295,3 +1295,58 @@ config, never committed), `data/live-case.json` and `data/audit-logs/` (transien
 output). Kept tracked: `data/scenarios/`, `data/golden-dataset-v1.xlsx`,
 `data/reply-sorter-set.json` (source), and `data/golden-results/`/`data/reply-sorter-
 results/` (portfolio evidence per CLAUDE.md - "never invent results").
+
+## Decorative iPhone-mockup frame added for presentation (2026-12-15)
+
+Soofi wants to present the prototype looking like it's on an actual iPhone, same style he'd
+seen other capstone demos use. New `components/PhoneFrame.tsx` - pure CSS, no image assets -
+wraps the 5 caregiver-facing phone-width screens (booking form, text thread, receipt,
+referral, offices-checked; not the staff queue, which is desktop-width). Hidden below the
+`sm` breakpoint, since on an actual phone the device already IS the phone.
+
+Three real rendering bugs found and fixed along the way, each only visible once actually
+looked at in a browser:
+1. Fixed-pixel frame height (844px) exceeded short browser windows, forcing the whole page
+   to scroll - fixed by sizing the frame from the viewport (width-driven, `aspectRatio`,
+   capped at 92vh) instead of a fixed size, so it shrinks to fit rather than overflowing.
+2. Percentage-based bezel padding rendered unevenly thick - a CSS trap where percentage
+   padding is always calculated from an element's WIDTH, not relevant per-axis, which looks
+   wrong on a tall narrow shape. Fixed with a fixed-pixel bezel instead.
+3. The scrollbar track visibly stuck out past the frame's rounded corner - Chromium doesn't
+   clip a scrollbar to its own element's `border-radius`. Fixed with the standard technique:
+   the scroll container itself has no radius; a separate outer wrapper holds the rounded
+   shape with `overflow-hidden` (no scrolling of its own) and clips everything rendered
+   inside it, including the inner scrollbar, to that shape.
+
+Also added a live status bar (actual current time, updating every 10s, plus signal/wifi/
+battery icons via the already-loaded Material Symbols font) at the top of the frame's screen
+area, per Soofi's reference image - "it should look like I am using my own iPhone."
+Confirmed by Soofi after all three fixes: "looks good now."
+
+## Prototype-control box removed from the booking form, moved to a URL parameter (2026-12-15)
+
+Soofi wants to demo this without any visible test-only scaffolding on screen, to present
+side-by-side with narration (likely in Notion's embed block - decided to figure out the
+presentation tooling after this). The amber "Prototype control" card (the demo-preset
+dropdown) is removed from `app/page.tsx` entirely. The same five presets still work, now
+set via a `?demo=<presetId>` URL parameter read once on load (defaults to `happy_path` if
+absent or an unrecognized id) - switching scenarios between demo runs is now a URL edit
+Soofi makes himself, not a visible control a real caregiver would ever see.
+
+## Demo launcher page built, and dev-mode indicator suppressed (2026-12-15)
+
+New `app/demo/page.tsx` - presenter-only, not part of the real product: left panel lists
+the 5 demo scenarios with a short explanation of each (split into separate short paragraphs,
+not one dense block, after Soofi found the first version hard to read), right panel embeds
+the real product live in an iframe pointed at `/?demo=<id>`, defaulting to happy_path.
+Several rounds of layout fixes based on Soofi's screenshots: a full-width header above both
+columns was eating into the product panel's height (removed - the two columns are now
+independent, so the sidebar can carry as much explanatory text as needed without shrinking
+the phone at all), and the sidebar was widened from 320px to 420px once it was clear the
+phone's width is capped regardless (390px max) and the extra room was unused space anyway,
+not space the phone needed.
+
+Soofi noticed a small "N" badge in the corner and asked to remove it - correctly identified
+as Next.js's own development-mode indicator (shown only while running `npm run dev`, never
+in a production build like Vercel's), not a bug or third-party extension. Added
+`next.config.ts` with `devIndicators: false` so it's also hidden locally while rehearsing.

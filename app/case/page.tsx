@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { MessageBubble } from "@/components/MessageBubble";
 import { Button } from "@/components/Button";
+import { PhoneFrame } from "@/components/PhoneFrame";
 import type { CaseStatus, LiveCase } from "@/lib/liveCase";
 
 // Which keyword chips make sense to show, per the case's current status - mirrors the
@@ -77,24 +78,31 @@ export default function CaseThreadPage() {
   }
 
   if (liveCase === undefined) {
-    return <div className="min-h-screen flex items-center justify-center font-body text-body-lg">Loading...</div>;
+    return (
+      <PhoneFrame>
+        <div className="min-h-screen sm:min-h-full flex items-center justify-center font-body text-body-lg">Loading...</div>
+      </PhoneFrame>
+    );
   }
 
   if (liveCase === null) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-gutter-md px-page-margin text-center">
-        <p className="font-body text-body-lg text-light-on-surface-variant">
-          No active request yet. Submit the booking form first.
-        </p>
-        <a href="/" className="font-label text-label-lg text-light-primary hover:underline">
-          Go to the booking form
-        </a>
-      </div>
+      <PhoneFrame>
+        <div className="min-h-screen sm:min-h-full flex flex-col items-center justify-center gap-gutter-md px-page-margin text-center">
+          <p className="font-body text-body-lg text-light-on-surface-variant">
+            No active request yet. Submit the booking form first.
+          </p>
+          <a href="/" className="font-label text-label-lg text-light-primary hover:underline">
+            Go to the booking form
+          </a>
+        </div>
+      </PhoneFrame>
     );
   }
 
   return (
-    <div className="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface">
+    <PhoneFrame>
+    <div className="min-h-screen sm:min-h-full w-full max-w-md mx-auto flex flex-col bg-light-surface">
       <header className="sticky top-0 z-10 bg-light-surface-container-lowest border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
         <a href="/" aria-label="Back to form" className="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-primary hover:bg-light-surface-container-low">
           <span className="material-symbols-outlined text-[22px]">arrow_back_ios_new</span>
@@ -159,5 +167,6 @@ export default function CaseThreadPage() {
         </p>
       </footer>
     </div>
+    </PhoneFrame>
   );
 }

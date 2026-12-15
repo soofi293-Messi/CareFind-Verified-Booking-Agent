@@ -2,6 +2,7 @@
 
 import { Card } from "@/components/Card";
 import { FactRow } from "@/components/FactRow";
+import { PhoneFrame } from "@/components/PhoneFrame";
 import { newPatientRow, planRow, referralRow } from "@/lib/factDisplay";
 import { useLiveCase } from "@/lib/useLiveCase";
 
@@ -15,7 +16,11 @@ export default function ReferralPage() {
   const liveCase = useLiveCase();
 
   if (liveCase === undefined) {
-    return <div className="min-h-screen flex items-center justify-center font-body text-body-lg">Loading...</div>;
+    return (
+      <PhoneFrame>
+        <div className="min-h-screen sm:min-h-full flex items-center justify-center font-body text-body-lg">Loading...</div>
+      </PhoneFrame>
+    );
   }
   // Based on the durable fact that a referral was ever required for this doctor, not the
   // case's current overall status - this page is reached from a specific, already-sent
@@ -25,12 +30,14 @@ export default function ReferralPage() {
   const referralRequired = liveCase && (liveCase.state.facts.referralNeeded?.value === "yes" || liveCase.state.facts.referralNeeded?.value === "unsure");
   if (!referralRequired) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-gutter-md px-page-margin text-center">
-        <p className="font-body text-body-lg text-light-on-surface-variant">No referral is pending right now.</p>
-        <a href="/case" className="font-label text-label-lg text-light-primary hover:underline">
-          Back to messages
-        </a>
-      </div>
+      <PhoneFrame>
+        <div className="min-h-screen sm:min-h-full flex flex-col items-center justify-center gap-gutter-md px-page-margin text-center">
+          <p className="font-body text-body-lg text-light-on-surface-variant">No referral is pending right now.</p>
+          <a href="/case" className="font-label text-label-lg text-light-primary hover:underline">
+            Back to messages
+          </a>
+        </div>
+      </PhoneFrame>
     );
   }
 
@@ -44,7 +51,8 @@ export default function ReferralPage() {
       : "Reply DONE to our text once it's sent.";
 
   return (
-    <div className="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface">
+    <PhoneFrame>
+    <div className="min-h-screen sm:min-h-full w-full max-w-md mx-auto flex flex-col bg-light-surface">
       <header className="sticky top-0 z-10 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center gap-gutter-md">
         <a href="/case" aria-label="Back to messages" className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
           <span className="material-symbols-outlined text-[20px]">arrow_back</span>
@@ -94,5 +102,6 @@ export default function ReferralPage() {
         <p className="font-body text-body-md text-light-on-surface-variant text-pretty px-gutter-xs">This is not an insurance check.</p>
       </main>
     </div>
+    </PhoneFrame>
   );
 }

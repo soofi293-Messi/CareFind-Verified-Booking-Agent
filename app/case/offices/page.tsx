@@ -2,27 +2,35 @@
 
 import { Badge } from "@/components/Badge";
 import { Card } from "@/components/Card";
+import { PhoneFrame } from "@/components/PhoneFrame";
 import { useLiveCase } from "@/lib/useLiveCase";
 
 export default function OfficesCheckedPage() {
   const liveCase = useLiveCase();
 
   if (liveCase === undefined) {
-    return <div className="min-h-screen flex items-center justify-center font-body text-body-lg">Loading...</div>;
+    return (
+      <PhoneFrame>
+        <div className="min-h-screen sm:min-h-full flex items-center justify-center font-body text-body-lg">Loading...</div>
+      </PhoneFrame>
+    );
   }
   if (!liveCase || liveCase.officesChecked.length === 0) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-gutter-md px-page-margin text-center">
-        <p className="font-body text-body-lg text-light-on-surface-variant">No offices checked yet.</p>
-        <a href="/case" className="font-label text-label-lg text-light-primary hover:underline">
-          Back to messages
-        </a>
-      </div>
+      <PhoneFrame>
+        <div className="min-h-screen sm:min-h-full flex flex-col items-center justify-center gap-gutter-md px-page-margin text-center">
+          <p className="font-body text-body-lg text-light-on-surface-variant">No offices checked yet.</p>
+          <a href="/case" className="font-label text-label-lg text-light-primary hover:underline">
+            Back to messages
+          </a>
+        </div>
+      </PhoneFrame>
     );
   }
 
   return (
-    <div className="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface">
+    <PhoneFrame>
+    <div className="min-h-screen sm:min-h-full w-full max-w-md mx-auto flex flex-col bg-light-surface">
       <header className="sticky top-0 z-10 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex flex-col">
         <span className="font-label text-label-md text-light-on-surface-variant">CareFind &middot; Cardiology</span>
         <span className="font-title text-title-md text-light-on-surface">Search results</span>
@@ -55,5 +63,6 @@ export default function OfficesCheckedPage() {
         </p>
       </main>
     </div>
+    </PhoneFrame>
   );
 }

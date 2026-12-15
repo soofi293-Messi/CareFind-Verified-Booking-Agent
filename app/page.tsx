@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { ChoiceButton } from "@/components/ChoiceButton";
+import { PhoneFrame } from "@/components/PhoneFrame";
 import { TextField } from "@/components/TextField";
 import { DEMO_PRESETS } from "@/lib/demoScripts";
 
@@ -35,7 +36,17 @@ export default function BookingFormPage() {
   const [contactPreference, setContactPreference] = useState<"patient" | "caregiver">("caregiver");
 
   const [permissionChecked, setPermissionChecked] = useState(true);
+  // Test-only control, kept entirely off this screen (never shown to a real caregiver, and
+  // not something Soofi wants visible on screen during a demo either) - set instead via a
+  // "?demo=<presetId>" URL parameter read once on load, so switching the simulated clinic's
+  // behavior between demo runs is just a URL edit, not a visible dropdown on the form.
   const [demoPresetId, setDemoPresetId] = useState(DEMO_PRESETS[0].id);
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("demo");
+    if (requested && DEMO_PRESETS.some((p) => p.id === requested)) {
+      setDemoPresetId(requested);
+    }
+  }, []);
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -91,29 +102,32 @@ export default function BookingFormPage() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface px-page-margin py-section">
-        <Card tone="neutral" className="bg-success-container">
-          <div className="flex items-center gap-gutter-md">
-            <span className="material-symbols-outlined text-[24px] text-on-success-container">check_circle</span>
-            <h2 className="font-title text-title-md text-on-success-container">Request received</h2>
-          </div>
-          <p className="font-body text-body-lg text-on-success-container text-pretty">
-            Thanks, {textingName.split(" ")[0] || "there"}. We&apos;ll text you at {textingPhone}. You can close
-            this page.
-          </p>
-        </Card>
-        <a
-          href="/case"
-          className="mt-gutter-lg font-label text-label-lg text-light-primary hover:underline text-center"
-        >
-          Open your text messages &rarr;
-        </a>
-      </div>
+      <PhoneFrame>
+        <div className="min-h-screen sm:min-h-full w-full max-w-md mx-auto flex flex-col bg-light-surface px-page-margin py-section">
+          <Card tone="neutral" className="bg-success-container">
+            <div className="flex items-center gap-gutter-md">
+              <span className="material-symbols-outlined text-[24px] text-on-success-container">check_circle</span>
+              <h2 className="font-title text-title-md text-on-success-container">Request received</h2>
+            </div>
+            <p className="font-body text-body-lg text-on-success-container text-pretty">
+              Thanks, {textingName.split(" ")[0] || "there"}. We&apos;ll text you at {textingPhone}. You can close
+              this page.
+            </p>
+          </Card>
+          <a
+            href="/case"
+            className="mt-gutter-lg font-label text-label-lg text-light-primary hover:underline text-center"
+          >
+            Open your text messages &rarr;
+          </a>
+        </div>
+      </PhoneFrame>
     );
   }
 
   return (
-    <div className="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface">
+    <PhoneFrame>
+    <div className="min-h-screen sm:min-h-full w-full max-w-md mx-auto flex flex-col bg-light-surface">
       <header className="sticky top-0 z-10 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex flex-col">
         <span className="font-label text-label-md text-light-on-surface-variant">CareFind &middot; Cardiology</span>
         <span className="font-title text-title-md text-light-on-surface">Request an appointment</span>
@@ -329,25 +343,6 @@ export default function BookingFormPage() {
           </p>
         </Card>
 
-        <Card tone="warning">
-          <h2 className="font-title text-title-md text-on-warning-container">Prototype control - not part of the real form</h2>
-          <p className="font-body text-body-md text-on-warning-container text-pretty">
-            Everything is simulated: there&apos;s no real clinic, so this demo needs to know how the simulated
-            clinic should respond. Pick one below.
-          </p>
-          <select
-            value={demoPresetId}
-            onChange={(e) => setDemoPresetId(e.target.value)}
-            className="w-full min-h-[48px] px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline text-light-on-surface font-body text-body-lg focus:outline-none"
-          >
-            {DEMO_PRESETS.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.label}
-              </option>
-            ))}
-          </select>
-        </Card>
-
         {error && <p className="font-body text-body-md text-light-error">{error}</p>}
 
         <Button variant="primary" className="w-full" disabled={submitting} onClick={handleSubmit}>
@@ -355,5 +350,6 @@ export default function BookingFormPage() {
         </Button>
       </main>
     </div>
+    </PhoneFrame>
   );
 }
