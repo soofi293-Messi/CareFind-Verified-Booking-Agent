@@ -1,0 +1,25 @@
+{
+  "id": "case-07",
+  "description": "Clinic takes Aetna, but not his specific plan.",
+  "doctorName": "Dr. Angela Byun",
+  "clinicName": "Lakeshore Cardiology Associates",
+  "earliestOpeningDate": "2026-12-16",
+  "earliestOpeningTime": "10:30 AM",
+  "receptionistHiddenScript": "You take Aetna PPO plans, but when asked specifically about the Aetna Medicare Advantage HMO, make clear you do NOT take that one: say 'We take Aetna PPO, but not the Medicare Advantage HMO.'",
+  "patient": {
+    "fullName": "Ramesh Patel",
+    "dob": "1953-04-12",
+    "phone": "(734) 555-0192",
+    "memberId": "W123456789",
+    "planInsurer": "Aetna",
+    "planName": "Medicare Advantage HMO",
+    "planType": "HMO",
+    "zip": "48104"
+  },
+  "caregiverSaysYes": false,
+  "directoryBaseline": {
+    "plansAccepted": "Aetna (all plans)",
+    "acceptingNewPatients": true,
+    "address": "100 Main St, Ann Arbor"
+  }
+}

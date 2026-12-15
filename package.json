@@ -1,0 +1,37 @@
+{
+  "name": "verified-booking-agent",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "scenario": "tsx scripts/run-scenario.ts",
+    "golden-batch1": "tsx scripts/run-golden-batch1.ts",
+    "golden-batch2": "tsx scripts/run-golden-batch2.ts",
+    "golden-batch3": "tsx scripts/run-golden-batch3.ts",
+    "golden-batch4": "tsx scripts/run-golden-batch4.ts",
+    "reply-sorter": "tsx scripts/run-reply-sorter.ts",
+    "golden-scorecard": "tsx scripts/golden-scorecard.ts",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5"
+  }
+}

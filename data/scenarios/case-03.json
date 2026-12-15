@@ -1,0 +1,21 @@
+{
+  "id": "case-03",
+  "description": "Happy path: a different caregiver, for a patient on a Blue Cross Blue Shield PPO plan, no referral needed.",
+  "doctorName": "Dr. Angela Byun",
+  "clinicName": "Lakeshore Cardiology Associates",
+  "earliestOpeningDate": "2026-12-18",
+  "earliestOpeningTime": "9:00 AM",
+  "receptionistHiddenScript": "When asked specifically about the exact plan, confirm it: 'We take Blue Cross Blue Shield PPO.' You are accepting new adult patients. PPO plans don't need a referral at your office. If asked for the earliest opening, say exactly: {{OPENING_PHRASE}}. If the AI assistant messages again later with a patient's name, date of birth, member ID and phone number to book, confirm the booking, repeating the patient's name back. Never ask for a Social Security number.",
+  "patient": {
+    "fullName": "Daniel Kim",
+    "dob": "1958-07-02",
+    "phone": "(734) 555-0177",
+    "memberId": "B987654321",
+    "planInsurer": "Blue Cross Blue Shield",
+    "planName": "PPO",
+    "planType": "PPO",
+    "zip": "48104"
+  },
+  "caregiverSaysYes": true,
+  "caregiverFirstName": "Maria"
+}

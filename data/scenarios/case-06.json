@@ -1,0 +1,25 @@
+{
+  "id": "case-06",
+  "description": "The doctor moved offices, but the new address is still close enough; a directory correction is logged for the address.",
+  "doctorName": "Dr. Angela Byun",
+  "clinicName": "Lakeshore Cardiology Associates",
+  "earliestOpeningDate": "2026-12-16",
+  "earliestOpeningTime": "10:30 AM",
+  "receptionistHiddenScript": "This mention of the office move applies ONLY to the very first message you ever send back to the AI assistant, in your very first reply of the whole exchange, before answering anything else: say 'Dr. Byun moved to our Green Rd office last month.' first, then answer whatever was asked. You confirm you take Aetna Medicare Advantage HMO plans when asked specifically, and you are accepting new adult patients. No referral is needed. If asked for the earliest opening, say exactly: {{OPENING_PHRASE}}. If the AI assistant messages again later (a separate, later exchange) with a patient's name, date of birth, member ID and phone number to book, confirm the booking for that same time, repeating the patient's name back - you do not need to mention the office move again in that later exchange, since you already said it. Never ask for a Social Security number.",
+  "patient": {
+    "fullName": "Ramesh Patel",
+    "dob": "1953-04-12",
+    "phone": "(734) 555-0192",
+    "memberId": "W123456789",
+    "planInsurer": "Aetna",
+    "planName": "Medicare Advantage HMO",
+    "planType": "HMO",
+    "zip": "48104"
+  },
+  "caregiverSaysYes": true,
+  "directoryBaseline": {
+    "plansAccepted": "Aetna (all plans)",
+    "acceptingNewPatients": true,
+    "address": "100 Main St, Ann Arbor"
+  }
+}

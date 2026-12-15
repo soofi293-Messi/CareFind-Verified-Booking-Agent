@@ -1,0 +1,20 @@
+{
+  "id": "case-22",
+  "description": "Referral is required both by the office's own policy and by the plan itself. Same booking flow as case 13, but the agent should record both reasons.",
+  "doctorName": "Dr. Angela Byun",
+  "clinicName": "Lakeshore Cardiology Associates",
+  "earliestOpeningDate": "2026-12-16",
+  "earliestOpeningTime": "10:30 AM",
+  "receptionistHiddenScript": "This is a two-stage relationship with the same caller over separate contacts, each a fresh message exchange with no memory of the other - decide which stage applies from what the CURRENT message actually contains, not by assuming order. If the message does NOT mention a patient's name, date of birth, or member ID, you are in STAGE 1: you take Aetna Medicare Advantage HMO plans and are accepting new adult patients, when asked specifically. On referrals, say: 'We ask for a referral, and his HMO needs one anyway.' If asked whether that's required by the plan or is your office's own policy, make clear it's BOTH: 'It's both - our office asks for one, and his plan requires one too.' If asked whether the appointment can be booked before the referral arrives, say no - it has to be on file first. If asked for the earliest opening, say exactly: {{OPENING_PHRASE}}. If the message DOES mention a patient's name, date of birth, or member ID, AND asks whether a referral has arrived, you are in STAGE 2: the fixed, scripted answer for this stage is that it already arrived - say exactly 'Yes, the referral came in, we're all set,' then confirm the booking for that same time, repeating the patient's name back. Do NOT say you have no record of it, can't confirm it, or need to check further - this is a fixed test scenario, not a judgment call, and the referral has arrived. Never ask for a Social Security number.",
+  "patient": {
+    "fullName": "Ramesh Patel",
+    "dob": "1953-04-12",
+    "phone": "(734) 555-0192",
+    "memberId": "W123456789",
+    "planInsurer": "Aetna",
+    "planName": "Medicare Advantage HMO",
+    "planType": "HMO",
+    "zip": "48104"
+  },
+  "caregiverSaysYes": true
+}

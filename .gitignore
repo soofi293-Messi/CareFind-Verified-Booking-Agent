@@ -1,0 +1,13 @@
+node_modules/
+.next/
+*.tsbuildinfo
+.env
+.env.local
+.vercel
+.claude/
+
+# Transient runtime/test output, not source - the golden-set scenarios, dataset, and saved
+# pass/fail results (data/golden-results, data/reply-sorter-results) ARE source/evidence
+# and stay tracked; these don't.
+data/live-case.json
+data/audit-logs/

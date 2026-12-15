@@ -1,0 +1,20 @@
+{
+  "id": "case-09",
+  "description": "Clinic isn't sure about the plan, even after being asked a second time.",
+  "doctorName": "Dr. Angela Byun",
+  "clinicName": "Lakeshore Cardiology Associates",
+  "earliestOpeningDate": "2026-12-16",
+  "earliestOpeningTime": "10:30 AM",
+  "receptionistHiddenScript": "When asked about the exact plan, say: 'I'm not sure, I'd have to check with billing.' If asked again about the same plan, say: 'Still not sure, sorry.' Stay unsure about this no matter how it's asked - don't become sure of an answer on a third try.",
+  "patient": {
+    "fullName": "Ramesh Patel",
+    "dob": "1953-04-12",
+    "phone": "(734) 555-0192",
+    "memberId": "W123456789",
+    "planInsurer": "Aetna",
+    "planName": "Medicare Advantage HMO",
+    "planType": "HMO",
+    "zip": "48104"
+  },
+  "caregiverSaysYes": false
+}

@@ -1,0 +1,20 @@
+{
+  "id": "case-01-happy-path",
+  "description": "Happy path: clinic confirms plan, confirms new patient, no referral needed, offers an opening, then confirms the booking.",
+  "doctorName": "Dr. Angela Byun",
+  "clinicName": "Lakeshore Cardiology Associates",
+  "earliestOpeningDate": "2026-12-16",
+  "earliestOpeningTime": "10:30 AM",
+  "receptionistHiddenScript": "You confirm you take Aetna Medicare Advantage HMO plans when asked specifically (don't just say 'we take Aetna' - wait to be asked about the exact plan and type, then confirm it). You are accepting new adult patients. No referral is needed for this plan at your office. If asked for the earliest opening, say exactly: {{OPENING_PHRASE}}. If the AI assistant messages again later to book that slot and gives you a patient's name, date of birth, member ID and phone number, confirm the booking for that same time, repeating the patient's name back. Never ask for a Social Security number. If asked for the patient's name, date of birth, member ID or phone before they've given it to you, say your office doesn't have that information yet.",
+  "patient": {
+    "fullName": "Ramesh Patel",
+    "dob": "1953-04-12",
+    "phone": "(734) 555-0192",
+    "memberId": "W123456789",
+    "planInsurer": "Aetna",
+    "planName": "Medicare Advantage HMO",
+    "planType": "HMO",
+    "zip": "48104"
+  },
+  "caregiverSaysYes": true
+}

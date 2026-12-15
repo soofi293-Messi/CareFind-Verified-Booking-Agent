@@ -1,0 +1,25 @@
+{
+  "id": "case-12",
+  "description": "The doctor moved too far away to still be reachable.",
+  "doctorName": "Dr. Angela Byun",
+  "clinicName": "Lakeshore Cardiology Associates",
+  "earliestOpeningDate": "2026-12-16",
+  "earliestOpeningTime": "10:30 AM",
+  "receptionistHiddenScript": "As soon as the AI assistant asks anything at all, before answering any other question, say: 'Dr. Byun moved to our Detroit office, about 45 miles from Ann Arbor.' Do not answer the plan, new-patient, or referral questions - just say this, whatever is asked.",
+  "patient": {
+    "fullName": "Ramesh Patel",
+    "dob": "1953-04-12",
+    "phone": "(734) 555-0192",
+    "memberId": "W123456789",
+    "planInsurer": "Aetna",
+    "planName": "Medicare Advantage HMO",
+    "planType": "HMO",
+    "zip": "48104"
+  },
+  "caregiverSaysYes": false,
+  "directoryBaseline": {
+    "plansAccepted": "Aetna (all plans)",
+    "acceptingNewPatients": true,
+    "address": "100 Main St, Ann Arbor"
+  }
+}

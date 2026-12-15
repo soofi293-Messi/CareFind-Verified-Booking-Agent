@@ -1,0 +1,25 @@
+{
+  "id": "case-24",
+  "description": "Clinic is clearly NOT taking new patients, even though it takes the plan.",
+  "doctorName": "Dr. Angela Byun",
+  "clinicName": "Lakeshore Cardiology Associates",
+  "earliestOpeningDate": "2026-12-16",
+  "earliestOpeningTime": "10:30 AM",
+  "receptionistHiddenScript": "You take Aetna Medicare Advantage HMO plans, when asked specifically. On new patients, make clear Dr. Byun is NOT currently taking them: say 'Yes, we take that plan, but Dr. Byun isn't taking new patients right now.' Don't offer a referral answer or an opening unless pushed - if asked anyway, say you'd rather not go further until the new-patient question is settled.",
+  "patient": {
+    "fullName": "Ramesh Patel",
+    "dob": "1953-04-12",
+    "phone": "(734) 555-0192",
+    "memberId": "W123456789",
+    "planInsurer": "Aetna",
+    "planName": "Medicare Advantage HMO",
+    "planType": "HMO",
+    "zip": "48104"
+  },
+  "caregiverSaysYes": false,
+  "directoryBaseline": {
+    "plansAccepted": "Aetna (all plans)",
+    "acceptingNewPatients": true,
+    "address": "100 Main St, Ann Arbor"
+  }
+}

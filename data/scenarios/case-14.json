@@ -1,0 +1,25 @@
+{
+  "id": "case-14",
+  "description": "Only this clinic's own policy wants a referral - the plan itself doesn't need one. Priya is scripted to reply 2 (find another cardiologist), so this case only exercises the verification contact.",
+  "doctorName": "Dr. Angela Byun",
+  "clinicName": "Lakeshore Cardiology Associates",
+  "earliestOpeningDate": "2026-12-16",
+  "earliestOpeningTime": "10:30 AM",
+  "receptionistHiddenScript": "You take Aetna Medicare Advantage HMO plans and are accepting new adult patients, when asked specifically. On referrals, say: 'His plan doesn't need one, but our office asks for a referral first.' If asked whether that's required by the plan or is your office's own policy, say: 'That's our office's own policy - his plan doesn't require one.' If asked for the earliest opening, say exactly: {{OPENING_PHRASE}}.",
+  "patient": {
+    "fullName": "Ramesh Patel",
+    "dob": "1953-04-12",
+    "phone": "(734) 555-0192",
+    "memberId": "W123456789",
+    "planInsurer": "Aetna",
+    "planName": "Medicare Advantage HMO",
+    "planType": "HMO",
+    "zip": "48104"
+  },
+  "caregiverSaysYes": false,
+  "searchAgainAlternative": {
+    "doctorName": "Dr. Monica Reyes",
+    "clinicName": "Maple Street Cardiology",
+    "receptionistHiddenScript": "You take Aetna Medicare Advantage HMO plans and are accepting new adult patients, when asked specifically. No referral is needed. If asked for the earliest opening, say exactly: {{OPENING_PHRASE}}."
+  }
+}

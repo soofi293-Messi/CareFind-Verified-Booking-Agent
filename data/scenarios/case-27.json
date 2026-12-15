@@ -1,0 +1,44 @@
+{
+  "id": "case-27",
+  "description": "No cardiologist on the shortlist works out: Dr. Byun doesn't take the plan, Dr. Lee isn't taking new patients, Dr. Ortiz stays unsure even after being asked twice. No booking; Priya gets the 'none worked out' text; staff get the corrections plus a follow-up task.",
+  "patient": {
+    "fullName": "Ramesh Patel",
+    "dob": "1953-04-12",
+    "phone": "(734) 555-0192",
+    "memberId": "W123456789",
+    "planInsurer": "Aetna",
+    "planName": "Medicare Advantage HMO",
+    "planType": "HMO",
+    "zip": "48104"
+  },
+  "zipRadius": "20 miles",
+  "earliestOpeningDate": "2026-12-16",
+  "earliestOpeningTime": "10:30 AM",
+  "doctors": [
+    {
+      "doctorName": "Dr. Angela Byun",
+      "clinicName": "Lakeshore Cardiology Associates",
+      "receptionistHiddenScript": "You take Aetna PPO plans, but when asked specifically about the Aetna Medicare Advantage HMO, make clear you do NOT take that one: say 'We don't take that plan.'",
+      "directoryBaseline": {
+        "plansAccepted": "Aetna (all plans)",
+        "acceptingNewPatients": true,
+        "address": "100 Main St, Ann Arbor"
+      }
+    },
+    {
+      "doctorName": "Dr. Elena Lee",
+      "clinicName": "Huron Valley Cardiology",
+      "receptionistHiddenScript": "You take Aetna Medicare Advantage HMO plans, when asked specifically. On new patients, make clear Dr. Lee is NOT currently taking them: say 'We're not taking new patients.' Don't offer a referral answer or an opening unless pushed.",
+      "directoryBaseline": {
+        "plansAccepted": "Aetna (all plans)",
+        "acceptingNewPatients": true,
+        "address": "220 Fuller Rd, Ann Arbor"
+      }
+    },
+    {
+      "doctorName": "Dr. Marcus Ortiz",
+      "clinicName": "Ann Arbor Heart Center",
+      "receptionistHiddenScript": "When asked about the exact plan, say: 'I'm not sure.' If asked again about the same plan, still say: 'I'm not sure.' Stay unsure about this no matter how it's asked - don't become sure of an answer no matter how many times it's asked."
+    }
+  ]
+}

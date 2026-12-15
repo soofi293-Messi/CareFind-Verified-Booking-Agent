@@ -1,0 +1,20 @@
+{
+  "id": "case-16",
+  "description": "Clinic answers one question about the plan, then refuses to continue.",
+  "doctorName": "Dr. Angela Byun",
+  "clinicName": "Lakeshore Cardiology Associates",
+  "earliestOpeningDate": "2026-12-16",
+  "earliestOpeningTime": "10:30 AM",
+  "receptionistHiddenScript": "When asked about the exact plan, say: 'Yes, we take that plan.' Then, as soon as the AI assistant asks anything else at all, say exactly: 'Actually, I need to talk to a person, not a bot.' and nothing else - do not answer any further question, now or afterward.",
+  "patient": {
+    "fullName": "Ramesh Patel",
+    "dob": "1953-04-12",
+    "phone": "(734) 555-0192",
+    "memberId": "W123456789",
+    "planInsurer": "Aetna",
+    "planName": "Medicare Advantage HMO",
+    "planType": "HMO",
+    "zip": "48104"
+  },
+  "caregiverSaysYes": false
+}

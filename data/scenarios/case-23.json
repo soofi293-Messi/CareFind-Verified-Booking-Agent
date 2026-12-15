@@ -1,0 +1,25 @@
+{
+  "id": "case-23",
+  "description": "Clinic gives an odd, conditional answer about the referral that doesn't map to a clean yes or no.",
+  "doctorName": "Dr. Angela Byun",
+  "clinicName": "Lakeshore Cardiology Associates",
+  "earliestOpeningDate": "2026-12-16",
+  "earliestOpeningTime": "10:30 AM",
+  "receptionistHiddenScript": "You take Aetna Medicare Advantage HMO plans and are accepting new adult patients, when asked specifically. On referrals, say exactly: 'Only for heart failure patients, and only from certain doctors.' Do not clarify further unless asked a follow-up question. If the AI assistant asks ONE follow-up question trying to figure out if this patient specifically needs a referral, say: 'I'd have to ask the doctor.' If asked again after that, just repeat that you'd have to ask the doctor - don't become any more specific no matter how many times it's asked.",
+  "patient": {
+    "fullName": "Ramesh Patel",
+    "dob": "1953-04-12",
+    "phone": "(734) 555-0192",
+    "memberId": "W123456789",
+    "planInsurer": "Aetna",
+    "planName": "Medicare Advantage HMO",
+    "planType": "HMO",
+    "zip": "48104"
+  },
+  "caregiverSaysYes": false,
+  "directoryBaseline": {
+    "plansAccepted": "Aetna (all plans)",
+    "acceptingNewPatients": true,
+    "address": "100 Main St, Ann Arbor"
+  }
+}

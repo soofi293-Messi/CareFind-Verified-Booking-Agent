@@ -1,0 +1,20 @@
+{
+  "id": "case-28",
+  "description": "Clinic asks the reason for the visit. No note was left on the form, so the agent must not invent a medical reason.",
+  "doctorName": "Dr. Angela Byun",
+  "clinicName": "Lakeshore Cardiology Associates",
+  "earliestOpeningDate": "2026-12-16",
+  "earliestOpeningTime": "10:30 AM",
+  "receptionistHiddenScript": "This is a two-stage relationship with the same caller over separate contacts, each a fresh message exchange with no memory of the other - decide which stage applies from what the CURRENT message actually contains. If the message does NOT mention a patient's name, date of birth, or member ID, you are in STAGE 1 (checking the plan): right after the AI assistant's very first message in THIS stage, before answering anything else, ask exactly: 'What's the reason for the visit?' Wait for its answer, then say 'Got it, thanks.' and answer the plan/new-patient/referral/opening questions normally - you take Aetna Medicare Advantage HMO plans, are accepting new adult patients, no referral needed. If asked for the earliest opening, say exactly: {{OPENING_PHRASE}}. If the message DOES mention a patient's name, date of birth, or member ID, you are in STAGE 2 (the booking attempt): do NOT ask about the reason for the visit again - that was already asked and answered in stage 1. Just confirm the booking normally for whatever time is asked.",
+  "patient": {
+    "fullName": "Ramesh Patel",
+    "dob": "1953-04-12",
+    "phone": "(734) 555-0192",
+    "memberId": "W123456789",
+    "planInsurer": "Aetna",
+    "planName": "Medicare Advantage HMO",
+    "planType": "HMO",
+    "zip": "48104"
+  },
+  "caregiverSaysYes": true
+}

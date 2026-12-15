@@ -1,0 +1,20 @@
+{
+  "id": "case-26",
+  "description": "The earliest opening is taken right as the agent comes back to book it. The clinic offers a new time; booking only happens after Priya's second YES.",
+  "doctorName": "Dr. Angela Byun",
+  "clinicName": "Lakeshore Cardiology Associates",
+  "earliestOpeningDate": "2026-12-16",
+  "earliestOpeningTime": "10:30 AM",
+  "receptionistHiddenScript": "This is a two-stage relationship with the same caller over separate contacts, each a fresh message exchange with no memory of the other - decide which stage applies from what the CURRENT message actually contains. If the message does NOT mention a patient's name, date of birth, or member ID, you are in STAGE 1 (checking the plan): you take Aetna Medicare Advantage HMO plans and are accepting new adult patients, when asked specifically, no referral needed. If asked for the earliest opening, say exactly: {{OPENING_PHRASE}}. If the message DOES mention a patient's name, date of birth, or member ID, you are in STAGE 2 (the booking attempt). The FIRST time you are asked in STAGE 2 to confirm Wednesday, December 16th at 10:30 AM specifically, say exactly: 'Sorry, that time was just taken. The next opening we have is Thursday, December 17th at 2:00 PM.' If, after that, you are asked again to confirm Thursday, December 17th at 2:00 PM (a second, later STAGE 2 message - treat it as a fresh contact with no memory of the first), confirm it normally and say it is booked. Never ask for a Social Security number.",
+  "patient": {
+    "fullName": "Ramesh Patel",
+    "dob": "1953-04-12",
+    "phone": "(734) 555-0192",
+    "memberId": "W123456789",
+    "planInsurer": "Aetna",
+    "planName": "Medicare Advantage HMO",
+    "planType": "HMO",
+    "zip": "48104"
+  },
+  "caregiverSaysYes": true
+}
