@@ -1382,3 +1382,36 @@ demo and `/demo` launcher page only. Deliberately did NOT touch the golden-set s
 files or `scripts/run-reply-sorter.ts`'s fixture data - those are Milestone 2's already-
 passed eval artifacts (portfolio evidence per CLAUDE.md), not something to rename for
 cosmetic reasons.
+
+## Lightweight passcode gate added before wider sharing (2026-12-15)
+
+Soofi made the GitHub repo and the live Vercel site public, then correctly asked whether
+anyone with the URL could spend his real API credit. They could - nothing protected the
+public site at all, and since the API routes are public endpoints, this wasn't limited to
+people actually using the web page (anyone could hit the routes directly). Recommended two
+layers: a hard spend cap on the Anthropic API key itself (zero code, Soofi's responsibility
+in the Anthropic console - most robust fix, not yet confirmed done), and an app-level
+passcode gate (built now).
+
+**Built as Next.js Proxy, not a client-side check** - `proxy.ts` at the project root runs
+before every page AND every API route, so it can't be bypassed by calling an API route
+directly. (Initially built as `middleware.ts`, the long-standing convention - the dev server
+warned this file convention is deprecated as of this project's Next.js version, renamed to
+`proxy.ts`/`export function proxy` as of v16.0.0. Migrated properly per the bundled docs
+rather than ignore the warning, per AGENTS.md's own instruction to treat this version as
+having real breaking changes.)
+
+Gated by a `DEMO_PASSCODE` env var (same pattern as `ANTHROPIC_API_KEY` - set in Vercel's
+dashboard, never committed). If unset, the gate is a no-op, so local dev without a
+`.env.local` isn't accidentally locked out. New `app/enter-passcode/page.tsx` (the entry
+form) and `app/api/unlock/route.ts` (verifies the passcode, sets an httpOnly cookie).
+
+**Verified locally, zero API cost** (pure request/response logic, no model calls): wrong
+passcode rejected (401), correct passcode sets the cookie, a page request without the
+cookie redirects to `/enter-passcode`, and - the case that actually matters - a direct
+`curl` to `/api/case` with no cookie is blocked (401) exactly like a page request would be,
+confirming the gate can't be bypassed by skipping the UI. With no `DEMO_PASSCODE` set
+(current state, both locally and on Vercel until Soofi adds it), the whole site still works
+exactly as before - this is purely additive. **Not yet active on the live Vercel
+deployment** - needs `DEMO_PASSCODE` added as a Vercel environment variable (same way
+`ANTHROPIC_API_KEY` was) before it actually protects the public URL.
