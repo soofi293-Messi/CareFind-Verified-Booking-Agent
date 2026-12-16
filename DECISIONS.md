@@ -1415,3 +1415,10 @@ confirming the gate can't be bypassed by skipping the UI. With no `DEMO_PASSCODE
 exactly as before - this is purely additive. **Not yet active on the live Vercel
 deployment** - needs `DEMO_PASSCODE` added as a Vercel environment variable (same way
 `ANTHROPIC_API_KEY` was) before it actually protects the public URL.
+
+**Confirmed live and active on the production Vercel deployment** - Soofi added
+`DEMO_PASSCODE` as an environment variable, redeployed, and confirmed in an incognito
+window (no cookies, so no chance of a stale unlock) that going straight to `/demo` without
+visiting `/` first correctly redirects to the passcode page. The gate protects every route
+on the live site, not just the root page. Milestone 4's deploy is now both working and
+protected against random public traffic spending real API credit.
