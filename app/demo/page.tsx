@@ -25,7 +25,7 @@ const SCENARIOS = [
     id: "wrong_plan_then_ok",
     title: "First doctor doesn't work out",
     blurb: [
-      "Dr. A doesn't take this plan.",
+      "Dr. Aaron James doesn't take this plan.",
       "Watch the agent automatically check another cardiologist (Dr. Chen) without asking Priya to do anything, then explain to her why it moved on before showing the good news.",
     ],
   },

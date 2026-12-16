@@ -14,10 +14,10 @@ export default function BookingFormPage() {
   const [bookingFor, setBookingFor] = useState<"self" | "other">("other");
   const [relationship, setRelationship] = useState("Father");
   const [hasDoctorInMind, setHasDoctorInMind] = useState(true);
-  const [doctorName, setDoctorName] = useState("Dr. A");
+  const [doctorName, setDoctorName] = useState("Dr. Aaron James");
   const [findAnother, setFindAnother] = useState(true);
 
-  const [fullName, setFullName] = useState("Ramesh Patel");
+  const [fullName, setFullName] = useState("Sumit Patel");
   // Native date input - always gives YYYY-MM-DD regardless of the browser's display
   // locale, which is what lib/dateUtils.ts's formatHumanDate expects. A plain text field
   // with a "MM/DD/YYYY" placeholder let someone type US-style text that isn't actually

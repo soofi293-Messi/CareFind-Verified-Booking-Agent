@@ -35,7 +35,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
     id: "happy_path",
     label: "Happy path - clinic takes the plan, no referral needed",
     doctor: {
-      doctorName: "Dr. A",
+      doctorName: "Dr. Aaron James",
       earliestOpeningDate: "2026-12-17",
       earliestOpeningTime: "10:30 AM",
       buildHiddenScript: (patient) =>
@@ -54,7 +54,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
     id: "wrong_plan_then_ok",
     label: "First doctor doesn't take the plan - agent finds another",
     doctor: {
-      doctorName: "Dr. A",
+      doctorName: "Dr. Aaron James",
       earliestOpeningDate: "2026-12-17",
       earliestOpeningTime: "10:30 AM",
       buildHiddenScript: (patient) =>
@@ -78,7 +78,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
     id: "referral_plan",
     label: "Clinic takes the plan, but it requires a referral first",
     doctor: {
-      doctorName: "Dr. A",
+      doctorName: "Dr. Aaron James",
       earliestOpeningDate: "2026-12-19",
       earliestOpeningTime: "9:00 AM",
       buildHiddenScript: (patient) =>
@@ -104,7 +104,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
     id: "referral_clinic_policy",
     label: "Clinic requires a referral by its own policy, not the plan",
     doctor: {
-      doctorName: "Dr. A",
+      doctorName: "Dr. Aaron James",
       earliestOpeningDate: "2026-12-19",
       earliestOpeningTime: "11:15 AM",
       buildHiddenScript: (patient) =>
@@ -131,7 +131,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
     id: "unsure_escalate",
     label: "Clinic won't confirm - gets escalated to a person",
     doctor: {
-      doctorName: "Dr. A",
+      doctorName: "Dr. Aaron James",
       earliestOpeningDate: "2026-12-17",
       earliestOpeningTime: "10:30 AM",
       buildHiddenScript: () =>

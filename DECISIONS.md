@@ -1350,3 +1350,35 @@ Soofi noticed a small "N" badge in the corner and asked to remove it - correctly
 as Next.js's own development-mode indicator (shown only while running `npm run dev`, never
 in a production build like Vercel's), not a bug or third-party extension. Added
 `next.config.ts` with `devIndicators: false` so it's also hidden locally while rehearsing.
+
+## Milestone 4 complete: deployed live to Vercel, full happy path confirmed in production (2026-12-15)
+
+Pushed to GitHub (`github.com/soofi293-Messi/CareFind-Verified-Booking-Agent`, merged with
+the repo's own auto-generated README via `--allow-unrelated-histories`), imported into
+Vercel, `ANTHROPIC_API_KEY` added as an environment variable (never seen or handled by
+Claude - Soofi retrieved and pasted it himself, per the project's own key-safety rule).
+Deployed successfully on the first attempt - no build errors.
+
+**Live at `care-find-verified-booking-agent.vercel.app`, confirmed working end to end by
+Soofi on the real deployment, not just locally:** submitted the booking form, got the real
+verification result, replied YES, and got a real "Booked" text and a correct receipt page
+(Plan Yes / New patients Yes / Referral Not needed, with the clinic's real quotes). This
+is the proof that mattered most before calling Milestone 4 done - it confirms, in
+production rather than just locally, that (1) the live Anthropic API calls work with the
+Vercel-hosted key, and (2) the `/tmp` persistence fix correctly carries the case's state
+between the form submission and the later YES reply - two separate serverless function
+invocations that have to agree on the same saved case.
+
+**Milestone 4 (deploy to Vercel) is done.** Both prototype-only presentation additions
+(the iPhone-mockup frame, the `/demo` launcher page) also confirmed rendering correctly in
+production, not just in local dev.
+
+## Cosmetic rename: default names in the live demo (2026-12-15)
+
+Soofi found "Dr. A" and "Ramesh Patel" (the golden-set's placeholder-style names) looked
+odd for a live demo. Changed the booking form's defaults (`app/page.tsx`) and all 5 demo
+presets' doctor name (`lib/demoScripts.ts`) to "Dr. Aaron James" and "Sumit Patel" - live
+demo and `/demo` launcher page only. Deliberately did NOT touch the golden-set scenario
+files or `scripts/run-reply-sorter.ts`'s fixture data - those are Milestone 2's already-
+passed eval artifacts (portfolio evidence per CLAUDE.md), not something to rename for
+cosmetic reasons.
