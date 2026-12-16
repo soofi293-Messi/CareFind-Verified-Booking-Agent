@@ -17,7 +17,7 @@ const SCENARIOS = [
     id: "happy_path",
     title: "Happy path",
     blurb: [
-      "The simplest case - the first cardiologist checked takes Ramesh's exact plan, is accepting new patients, and no referral is needed.",
+      "The simplest case - the first cardiologist checked takes Sumit's exact plan, is accepting new patients, and no referral is needed.",
       "Watch the agent verify all three facts with the clinic, then book only after Priya replies YES.",
     ],
   },
