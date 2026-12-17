@@ -1422,3 +1422,42 @@ window (no cookies, so no chance of a stale unlock) that going straight to `/dem
 visiting `/` first correctly redirects to the passcode page. The gate protects every route
 on the live site, not just the root page. Milestone 4's deploy is now both working and
 protected against random public traffic spending real API credit.
+
+## Demo Day fix: opening dates were hardcoded and would be in the past by Demo Day (2026-12-17)
+
+Soofi caught this ahead of time: `lib/demoScripts.ts`'s five presets (and the one fallback
+doctor) all used fixed calendar dates written on Dec 14-15 (Dec 17/18/19) - fine when they
+were written, but Demo Day is Mon Dec 21, so the live demo would have offered Priya an
+appointment that had already passed.
+
+**Fix:** opening dates are no longer stored as fixed strings - each doctor template now
+stores a business-day offset (`openingOffsetBusinessDays`), resolved into a concrete ISO
+date fresh on every call. New `isoDateNBusinessDaysFromNow()` in `lib/dateUtils.ts` adds N
+business days (Mon-Fri only, skipping weekends entirely) to the real current date. Critical
+detail: this resolves inside `getDemoPreset()`, called fresh on every live request - NOT
+once at module load - because a long-lived serverless instance caching a date computed on
+one day and reusing it days later would silently reintroduce the exact same bug. Offsets:
+2 business days for the simple presets and the first doctor in the "wrong plan" case, 3 for
+that case's fallback doctor (Dr. Chen), 4 for both referral presets - same relative spacing
+as the original hardcoded dates, just computed instead of typed.
+
+**Weekday consistency confirmed still intact** - the mechanism this depends on
+(`formatOpeningPhrase` always computing the weekday from the ISO date, never hand-typed) was
+unchanged; only the ISO date fed into it is now computed instead of hardcoded, and the
+existing machinery holds exactly as it did before.
+
+**Also fixed in the same pass:** `app/demo/page.tsx`'s Happy path description still said
+"Ramesh" - this was supposed to be fixed in the prior "Sumit Patel" rename but was missed
+on first pass; caught now and corrected.
+
+**Verified two ways, in the order Soofi asked for:**
+1. **Zero-cost, no AI calls** - a disposable script (deleted after, never committed) printed
+   every preset's resolved date both for today (Dec 17) and for a simulated Demo Day (Mon
+   Dec 21, via a temporary `Date` override) - every single one resolved to a real weekday,
+   never a weekend, correctly spaced a few business days ahead in both cases.
+2. **One live test** of "First doctor doesn't take the plan" (`wrong_plan_then_ok`), checkbox
+   checked: Dr. Aaron James correctly declined the plan ("Plan: No"), the agent found Dr.
+   Chen, and the real clinic's own words - "Our earliest new patient opening with Dr. Chen
+   is Tuesday, December 22nd at 2:00 PM" - matched both the agent's recorded fact and the
+   actual calendar weekday for Dec 22, 2026. Cost: one verification contact plus one
+   fallback-doctor contact, in line with prior live-test costs (~$0.15-0.20).

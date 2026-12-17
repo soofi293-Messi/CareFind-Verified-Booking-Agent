@@ -1,3 +1,4 @@
+import { isoDateNBusinessDaysFromNow } from "./dateUtils";
 import type { ScenarioPatient } from "./types";
 
 // Test-only, same as every golden-set case's receptionistHiddenScript: the simulated
@@ -27,16 +28,45 @@ export interface DemoPreset {
   fallbackDoctor?: DemoDoctor;
 }
 
+// Template shape stored below: an opening date is a business-day OFFSET, not a fixed
+// calendar date - a fixed date (e.g. "2026-12-17") silently goes stale and ends up in the
+// past the moment "today" passes it, which is exactly the bug Demo Day surfaced. The offset
+// is resolved into a concrete date by getDemoPreset(), called fresh on every live request -
+// never once at module load, since a long-lived serverless instance reusing a date computed
+// days earlier would reintroduce the same bug.
+interface DemoDoctorTemplate {
+  doctorName: string;
+  openingOffsetBusinessDays: number;
+  earliestOpeningTime: string;
+  buildHiddenScript: (patient: ScenarioPatient) => string;
+}
+
+interface DemoPresetTemplate {
+  id: string;
+  label: string;
+  doctor: DemoDoctorTemplate;
+  fallbackDoctor?: DemoDoctorTemplate;
+}
+
 const planLine = (patient: ScenarioPatient) =>
   `${patient.planInsurer} ${patient.planName} (${patient.planType})`;
 
-export const DEMO_PRESETS: DemoPreset[] = [
+function resolveDoctor(template: DemoDoctorTemplate): DemoDoctor {
+  return {
+    doctorName: template.doctorName,
+    earliestOpeningDate: isoDateNBusinessDaysFromNow(template.openingOffsetBusinessDays),
+    earliestOpeningTime: template.earliestOpeningTime,
+    buildHiddenScript: template.buildHiddenScript,
+  };
+}
+
+const DEMO_PRESET_TEMPLATES: DemoPresetTemplate[] = [
   {
     id: "happy_path",
     label: "Happy path - clinic takes the plan, no referral needed",
     doctor: {
       doctorName: "Dr. Aaron James",
-      earliestOpeningDate: "2026-12-17",
+      openingOffsetBusinessDays: 2,
       earliestOpeningTime: "10:30 AM",
       buildHiddenScript: (patient) =>
         `You confirm you take ${planLine(patient)} plans when asked specifically - wait to ` +
@@ -55,7 +85,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
     label: "First doctor doesn't take the plan - agent finds another",
     doctor: {
       doctorName: "Dr. Aaron James",
-      earliestOpeningDate: "2026-12-17",
+      openingOffsetBusinessDays: 2,
       earliestOpeningTime: "10:30 AM",
       buildHiddenScript: (patient) =>
         `You do NOT take the plan called '${planLine(patient)}' - when asked specifically ` +
@@ -63,7 +93,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
     },
     fallbackDoctor: {
       doctorName: "Dr. Chen",
-      earliestOpeningDate: "2026-12-18",
+      openingOffsetBusinessDays: 3,
       earliestOpeningTime: "2:00 PM",
       buildHiddenScript: (patient) =>
         `You confirm you take ${planLine(patient)} plans when asked specifically. You are ` +
@@ -79,7 +109,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
     label: "Clinic takes the plan, but it requires a referral first",
     doctor: {
       doctorName: "Dr. Aaron James",
-      earliestOpeningDate: "2026-12-19",
+      openingOffsetBusinessDays: 4,
       earliestOpeningTime: "9:00 AM",
       buildHiddenScript: (patient) =>
         `This is a two-stage relationship with the same caller over separate contacts, each ` +
@@ -105,7 +135,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
     label: "Clinic requires a referral by its own policy, not the plan",
     doctor: {
       doctorName: "Dr. Aaron James",
-      earliestOpeningDate: "2026-12-19",
+      openingOffsetBusinessDays: 4,
       earliestOpeningTime: "11:15 AM",
       buildHiddenScript: (patient) =>
         `This is a two-stage relationship with the same caller over separate contacts, each ` +
@@ -132,7 +162,7 @@ export const DEMO_PRESETS: DemoPreset[] = [
     label: "Clinic won't confirm - gets escalated to a person",
     doctor: {
       doctorName: "Dr. Aaron James",
-      earliestOpeningDate: "2026-12-17",
+      openingOffsetBusinessDays: 2,
       earliestOpeningTime: "10:30 AM",
       buildHiddenScript: () =>
         `You are unsure whether you take the plan the AI asks about, and you stay unsure even ` +
@@ -142,6 +172,25 @@ export const DEMO_PRESETS: DemoPreset[] = [
   },
 ];
 
+// Plain array of the same shape previously exported (id/label/doctor/fallbackDoctor), kept
+// for the booking form's ?demo= id validation (app/page.tsx) which only ever reads `.id` -
+// never the doctor's date, so resolving it once here (rather than per keystroke) is fine.
+export const DEMO_PRESETS: DemoPreset[] = DEMO_PRESET_TEMPLATES.map((t) => ({
+  id: t.id,
+  label: t.label,
+  doctor: resolveDoctor(t.doctor),
+  fallbackDoctor: t.fallbackDoctor ? resolveDoctor(t.fallbackDoctor) : undefined,
+}));
+
+// The one function every API route actually calls to run a live contact - resolves the
+// opening date fresh on every call, so it's never stale no matter how long the process
+// has been running.
 export function getDemoPreset(id: string): DemoPreset {
-  return DEMO_PRESETS.find((p) => p.id === id) ?? DEMO_PRESETS[0];
+  const template = DEMO_PRESET_TEMPLATES.find((p) => p.id === id) ?? DEMO_PRESET_TEMPLATES[0];
+  return {
+    id: template.id,
+    label: template.label,
+    doctor: resolveDoctor(template.doctor),
+    fallbackDoctor: template.fallbackDoctor ? resolveDoctor(template.fallbackDoctor) : undefined,
+  };
 }
